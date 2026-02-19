@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Writeup Bandit OverTheWire | ID-Networkers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161b2a;
+            --accent-color: #00d4ff;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --code-bg: #000000;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0; padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 5rem 1rem;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e293b 0%, #0b0f19 100%);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .author-box {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 30px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-header {
+            margin: 60px 0 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2d3748;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .level-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #1e293b;
+        }
+
+        .level-num {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .misi-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .explanation {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .cmd-box {
+            font-family: 'Fira Code', monospace;
+            background: var(--code-bg);
+            padding: 15px;
+            border-radius: 6px;
+            color: #ff79c6;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+
+        .pass-box {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--success);
+            font-family: 'Fira Code', monospace;
+            color: var(--success);
+            word-break: break-all;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BANDIT OVERTHEWIRE WRITEUP</h1>
+    <div class="author-box">UL TAZASYAH</div>
+    <p style="margin-top: 15px; color: var(--text-secondary);">Tugas Pengumpulan Hasil Misi Game Bandit - ID-Networkers</p>
+</header>
+
+<div class="container">
+
+    <h2 class="section-header">Phase 1: Basic Linux Command</h2>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 0 → 1</span>
+        <span class="misi-title">Misi: Mengambil password dari file readme.</span>
+        <div class="explanation">Langkah awal untuk memahami cara membaca file teks di Linux menggunakan perintah cat.</div>
+        <div class="cmd-box">ls<br>cat readme</div>
+        <div class="pass-box">ZjLjTmM6FvvyRnrb2rfNWOZOTa6ip5If</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 1 → 2</span>
+        <span class="misi-title">Misi: Mencari password di file bernama - (tanda strip).</span>
+        <div class="explanation">Tanda "-" sering dianggap sebagai argumen oleh command. Gunakan "./" untuk menentukan path file.</div>
+        <div class="cmd-box">cat ./-</div>
+        <div class="pass-box">263JGJPfgU6LtdEvgfWU1XP5yac29mFx</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 2 → 3</span>
+        <span class="misi-title">Misi: Membaca file dengan spasi.</span>
+        <div class="explanation">Menggunakan wildcard atau tanda kutip untuk menangani nama file yang mengandung spasi.</div>
+        <div class="cmd-box">cat ./*spaces*</div>
+        <div class="pass-box">MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 3 → 4</span>
+        <span class="misi-title">Misi: Mencari file tersembunyi (diawali titik).</span>
+        <div class="explanation">Gunakan atribut -a pada perintah ls untuk melihat file yang disembunyikan oleh sistem.</div>
+        <div class="cmd-box">ls -a</div>
+        <div class="pass-box">2WmrDFRmJIq3IPxneAaMGhap0pFhF3NJ</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 4 → 5</span>
+        <span class="misi-title">Misi: Mencari file tipe teks di antara banyak file data.</span>
+        <div class="explanation">Perintah 'file' digunakan untuk mendeteksi tipe konten dalam sebuah file secara akurat.</div>
+        <div class="cmd-box">file ./*</div>
+        <div class="pass-box">4oQYVPkxZOOEOO5pTW81FB8j8lxXGUQw</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 5 → 6</span>
+        <span class="misi-title">Misi: Mencari file dengan ukuran spesifik (1033 bytes).</span>
+        <div class="explanation">Menggunakan perintah find dengan parameter size 'c' (bytes) dan mengecualikan file executable.</div>
+        <div class="cmd-box">find . -type f -size 1033c ! -executable</div>
+        <div class="pass-box">HWasnPhtq9AVKe0dmk45nxy20cvUa6EG</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 6 → 7</span>
+        <span class="misi-title">Misi: Mencari file milik user dan group spesifik di server.</span>
+        <div class="explanation">Mencari file di root directory (/) dengan filter pemilik 'bandit7' dan grup 'bandit6'.</div>
+        <div class="cmd-box">find / -user bandit7 -group bandit6 -size 33c 2>/dev/null</div>
+        <div class="pass-box">morbNTDkSW6jIlUc0ymOdMaLnOlFVAaj</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 7 → 8</span>
+        <span class="misi-title">Misi: Mencari baris teks spesifik di file besar.</span>
+        <div class="explanation">Gunakan grep untuk melakukan pencarian pola string 'millionth' di dalam data.txt.</div>
+        <div class="cmd-box">grep "millionth" data.txt</div>
+        <div class="pass-box">dfwvzFQi4mU0wfNbFOe9RoWskMLg7eEc</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 8 → 9</span>
+        <span class="misi-title">Misi: Mencari satu-satunya baris teks yang unik.</span>
+        <div class="explanation">Data harus diurutkan (sort) terlebih dahulu agar uniq -u dapat bekerja mencari baris tunggal.</div>
+        <div class="cmd-box">sort data.txt | uniq -u</div>
+        <div class="pass-box">4CKMh1JI91bUIZZPXDqGanal4xvAg0JM</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 9 → 10</span>
+        <span class="misi-title">Misi: Mencari teks manusia di dalam file biner.</span>
+        <div class="explanation">Perintah 'strings' membuang karakter biner dan menyisakan teks yang bisa dibaca.</div>
+        <div class="cmd-box">strings data.txt | grep "=="</div>
+        <div class="pass-box">FGUW5ilLVJrxX9kMYMmlN4MgbpfMiqey</div>
+    </div>
+
+    <h2 class="section-header">Phase 2: Encoding & Communications</h2>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 10 → 11</span>
+        <span class="misi-title">Misi: Mendekode data Base64.</span>
+        <div class="explanation">Mengubah sandi format Base64 kembali menjadi teks biasa.</div>
+        <div class="cmd-box">base64 -d data.txt</div>
+        <div class="pass-box">dtR173fZKb0RRsDFSGsg2RWnpNVj3qRr</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 11 → 12</span>
+        <span class="misi-title">Misi: Memecahkan sandi ROT13.</span>
+        <div class="explanation">Transformasi alfabet dengan menggeser 13 posisi menggunakan perintah 'tr'.</div>
+        <div class="cmd-box">cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'</div>
+        <div class="pass-box">7x16WNeHIi5YkIhWsfFIqoognUTyj9Q4</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 12 → 13</span>
+        <span class="misi-title">Misi: Dekompresi manual berkali-kali.</span>
+        <div class="explanation">Menganalisis tipe file secara rekursif dan mengekstrak (Gzip, Bzip2, Tar) sampai ditemukan teks password.</div>
+        <div class="cmd-box">file data.txt (Gunakan gunzip, bunzip2, atau tar berdasarkan output file)</div>
+        <div class="pass-box">FO5dwFsc0cbaIiH0h8J2eUks2vdTDwAn</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 13 → 14</span>
+        <span class="misi-title">Misi: Menggunakan kunci privat SSH.</span>
+        <div class="explanation">Login ke user bandit14 menggunakan identitas SSH Key yang tersedia.</div>
+        <div class="cmd-box">ssh -i sshkey.private bandit14@localhost -p 2220</div>
+        <div class="pass-box">MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 14 → 15</span>
+        <span class="misi-title">Misi: Interaksi port lokal dengan Netcat.</span>
+        <div class="explanation">Mengirimkan password bandit14 ke port 30000 untuk mendapatkan password berikutnya.</div>
+        <div class="cmd-box">nc localhost 30000</div>
+        <div class="pass-box">8xCjnmgoKbGLhHFAZlGE5Tmu4M2tKJQo</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 15 → 16</span>
+        <span class="misi-title">Misi: Komunikasi SSL/TLS.</span>
+        <div class="explanation">Melakukan koneksi aman menggunakan openssl s_client ke port 30001.</div>
+        <div class="cmd-box">openssl s_client -connect localhost:30001 -quiet</div>
+        <div class="pass-box">kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx</div>
+    </div>
+
+    <h2 class="section-header">Phase 3: Advanced Exploitation</h2>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 16 → 17</span>
+        <span class="misi-title">Misi: Scanning Port & RSA Key.</span>
+        <div class="explanation">Mencari port yang terbuka dan mengambil Private Key untuk login sebagai bandit17.</div>
+        <div class="cmd-box">nmap -p 31000-32000 localhost<br>openssl s_client -connect localhost:31790</div>
+        <div class="pass-box">Output: RSA Private Key</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 17 → 18</span>
+        <span class="misi-title">Misi: Komparasi file (diff).</span>
+        <div class="explanation">Mencari perbedaan konten antara file .old dan .new.</div>
+        <div class="cmd-box">diff passwords.old passwords.new</div>
+        <div class="pass-box">x2gLTTjFwMOhQ8oWNbMN362QKxfRqGlO</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 18 → 19</span>
+        <span class="misi-title">Misi: SSH Command Execution.</span>
+        <div class="explanation">Melewati proteksi auto-logout dengan mengirimkan perintah langsung saat inisiasi SSH.</div>
+        <div class="cmd-box">ssh bandit18@host -p 2220 "cat readme"</div>
+        <div class="pass-box">cGWpMaKXVwDUNgPAVJbWYuGHVn9zl3j8</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 19 → 20</span>
+        <span class="misi-title">Misi: Eksploitasi SUID Binary.</span>
+        <div class="explanation">Menjalankan file biner yang memiliki izin setuid untuk mengakses file password user bandit20.</div>
+        <div class="cmd-box">./bandit20-do cat /etc/bandit_pass/bandit20</div>
+        <div class="pass-box">0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 20 → 21</span>
+        <span class="misi-title">Misi: Koneksi Reverse dengan Netcat.</span>
+        <div class="explanation">Menyediakan server listener lokal untuk menerima password dari program suconnect.</div>
+        <div class="cmd-box">echo "[pass]" | nc -l -p 1234 & ./suconnect 1234</div>
+        <div class="pass-box">EeoULMCra2q0dSkYj561DX7s1CpBuOBt</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 21 → 22</span>
+        <span class="misi-title">Misi: Analisis Cronjob.</span>
+        <div class="explanation">Membaca skrip otomasi yang dijalankan sistem secara berkala di /etc/cron.d/.</div>
+        <div class="cmd-box">cat /usr/bin/cronjob_bandit22.sh<br>cat /tmp/t7O6lds9...</div>
+        <div class="pass-box">tRae0UfB9v0UzbCdn9cY0gQnds9GF58Q</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 22 → 23</span>
+        <span class="misi-title">Misi: Mencari file lewat MD5 Hash.</span>
+        <div class="explanation">Menghitung hash MD5 dari string tertentu untuk menemukan lokasi file target.</div>
+        <div class="cmd-box">echo I am user bandit23 | md5sum</div>
+        <div class="pass-box">0Zf11ioIjMVN551jX3CmStKLYqjk54Ga</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 23 → 24</span>
+        <span class="misi-title">Misi: Custom Shell Script Injection.</span>
+        <div class="explanation">Menulis skrip bash ke folder eksekusi otomatis cronjob untuk mencuri password user lain.</div>
+        <div class="cmd-box">echo "cat /etc/bandit_pass/bandit24 > /tmp/p" > /var/spool/bandit24/foo/s.sh</div>
+        <div class="pass-box">gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8</div>
+    </div>
+
+    <div class="level-card">
+        <span class="level-num">LEVEL 24 → 25</span>
+        <span class="misi-title">Misi: Brute Force PIN 4-digit.</span>
+        <div class="explanation">Mengirimkan 10.000 kombinasi angka menggunakan loop Bash ke port layanan target.</div>
+        <div class="cmd-box">for i in {0000..9999}; do echo "[pass] $i"; done | nc localhost 30002</div>
+        <div class="pass-box">iCi86ttT4KSNe1armKiwbQNmB3YJP3q4_</div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 - Writeup Tugas Bandit OverTheWire untuk ID-Networkers</p>
+</footer>
+
+</body>
+</html>
